@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SZABIST University Navigator AI</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #12366b;
+  --dark: #0b2347;
+  --light: #f3f6fb;
+  --white: #ffffff;
+  --text: #24344d;
+  --muted: #78869b;
+  --border: #e5eaf2;
+  --accent: #3478d4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--light);
+  color: var(--text);
+}
+.app { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 255px;
+  background: linear-gradient(180deg,#102f60,#091d3b);
+  color: white;
+  padding: 25px 16px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  overflow-y: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 8px 28px;
+  border-bottom: 1px solid #ffffff25;
+}
+.brand-logo {
+  width: 43px; height: 43px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: white; color: var(--blue);
+  font-weight: 800; font-size: 18px;
+}
+.brand h2 { font-size: 16px; margin: 0; }
+.brand small { color: #b9c9e1; font-size: 10px; }
+.nav-title {
+  color: #8fa8cb; font-size: 10px;
+  letter-spacing: 1.5px; margin: 25px 10px 12px;
+}
+.nav-link {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 12px 13px;
+  margin: 4px 0; border: 0; border-radius: 9px;
+  background: transparent; color: #dce7f7;
+  text-align: left; font-size: 12px;
+  cursor: pointer; font-family: inherit;
+}
+.nav-link:hover,.nav-link.active {
+  background: #ffffff1c; color: white;
+}
+.nav-link.active { border-left: 3px solid #73b4ff; }
+.main {
+  margin-left: 255px; width: calc(100% - 255px);
+  padding: 28px 34px;
+}
+.topbar {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 27px;
+}
+.topbar h1 { font-size: 23px; margin: 0; color: #142d52; }
+.topbar p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+.user { background: white; padding: 10px 15px; border-radius: 12px; font-size: 12px; }
+.page { display: none; }
+.page.active { display: block; }
+.hero-banner {
+  min-height: 235px; border-radius: 17px;
+  padding: 34px; color: white;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  background:
+  linear-gradient(90deg,rgba(7,29,63,.92),rgba(7,29,63,.3)),
+  url("campus.jpeg") center/cover;
+  box-shadow: 0 8px 24px #102f6020;
+}
+.hero-banner h2 { font-size: 27px; margin: 0 0 12px; }
+.hero-banner p { font-size: 13px; max-width: 520px; line-height: 1.8; }
+.hero-banner button {
+  width: fit-content; border: 0; border-radius: 8px;
+  padding: 11px 18px; background: white;
+  color: var(--blue); font-weight: 700; cursor: pointer;
+}
+.section-heading { font-size: 17px; margin: 28px 0 15px; }
+.cards {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+.card {
+  background: white; border: 1px solid var(--border);
+  padding: 20px; border-radius: 13px;
+  box-shadow: 0 4px 15px #17345b08;
+}
+.card-icon {
+  width: 39px; height: 39px; border-radius: 11px;
+  display: grid; place-items: center;
+  background: #eaf2ff; color: #2366b5; font-size: 18px;
+}
+.card h3 { font-size: 14px; margin: 14px 0 7px; }
+.card p { font-size: 11px; line-height: 1.7; color: var(--muted); }
+.card button,.primary-btn {
+  border: 0; border-radius: 7px; background: var(--blue);
+  color: white; padding: 10px 14px; cursor: pointer;
+  font-size: 11px; font-weight: 600;
+}
+.panel {
+  background: white; padding: 23px; border-radius: 14px;
+  border: 1px solid var(--border); margin-top: 16px;
+}
+.panel h2 { margin-top: 0; font-size: 17px; }
+.panel p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.chat-layout { height: 570px; display: flex; flex-direction: column; }
+.chat-messages {
+  flex: 1; overflow-y: auto; padding: 20px;
+  border-radius: 12px; margin-bottom: 13px;
+  background:
+  linear-gradient(#ffffffd9,#ffffffeb),
+  url("campus.jpeg") center/cover fixed;
+}
+.message {
+  max-width: 78%; padding: 12px 15px;
+  border-radius: 12px; margin-bottom: 12px;
+  font-size: 12px; line-height: 1.7;
+  white-space: pre-wrap;
+}
+.bot-message { background: white; border: 1px solid var(--border); }
+.user-message { background: #dceaff; margin-left: auto; }
+.chat-form { display: flex; gap: 10px; }
+input,textarea,select {
+  width: 100%; padding: 12px;
+  border: 1px solid #dce3ed; border-radius: 8px;
+  font-family: inherit; font-size: 12px;
+  outline: none; background: white;
+}
+input:focus,textarea:focus { border-color: var(--accent); }
+.chat-form button { min-width: 75px; }
+.suggestions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.suggestions button {
+  border: 1px solid #dce5f2; background: white;
+  color: var(--blue); border-radius: 20px;
+  padding: 8px 12px; font-size: 10px; cursor: pointer;
+}
+.field { margin: 12px 0; }
+.field label { display: block; font-size: 11px; font-weight: 600; margin-bottom: 7px; }
+.result {
+  margin-top: 15px; padding: 14px; border-radius: 9px;
+  background: #eef5ff; font-size: 12px; line-height: 1.7;
+  white-space: pre-wrap;
+}
+.map-frame { width: 100%; height: 390px; border: 0; border-radius: 12px; }
+.record-item {
+  padding: 13px; border: 1px solid var(--border);
+  border-radius: 8px; margin: 8px 0; font-size: 12px;
+}
+.footer { text-align: center; color: var(--muted); font-size: 10px; padding: 30px 0 10px; }
+@media(max-width:900px) {
+  .sidebar { width: 205px; }
+  .main { margin-left: 205px; width: calc(100% - 205px); padding: 20px; }
+  .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:650px) {
+  .sidebar { width: 65px; padding: 15px 7px; }
+  .brand { padding: 5px 3px 20px; }
+  .brand h2,.brand small,.nav-title,.nav-link span { display: none; }
+  .nav-link { justify-content: center; padding: 13px 5px; font-size: 16px; }
+  .main { margin-left: 65px; width: calc(100% - 65px); padding: 15px; }
+  .cards { grid-template-columns: 1fr; }
+  .hero-banner { padding: 22px; }
+  .hero-banner h2 { font-size: 21px; }
+  .topbar h1 { font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">SZ</div>
+    <div><h2>SZABIST Navigator</h2><small>UNIVERSITY ASSISTANT AI</small></div>
+  </div>
+  <div class="nav-title">MAIN MENU</div>
+  <button class="nav-link active" data-page="dashboard">🏠 <span>Dashboard</span></button>
+  <button class="nav-link" data-page="chatbot">🤖 <span>AI Chatbot</span></button>
+  <button class="nav-link" data-page="navigation">🧭 <span>Campus Navigation</span></button>
+  <button class="nav-link" data-page="campusmap">🗺️ <span>Campus Map</span></button>
+  <div class="nav-title">STUDENT TOOLS</div>
+  <button class="nav-link" data-page="academics">📚 <span>Academic Tools</span></button>
+  <button class="nav-link" data-page="services">🎓 <span>Student Services</span></button>
+  <button class="nav-link" data-page="application">📝 <span>Application Generator</span></button>
+  <button class="nav-link" data-page="helpdesk">💬 <span>Help Desk</span></button>
+  <div class="nav-title">INFORMATION</div>
+  <button class="nav-link" data-page="notices">📢 <span>Notices & Updates</span></button>
+  <button class="nav-link" data-page="history">🕘 <span>Query History</span></button>
+  <button class="nav-link" data-page="records">📁 <span>Record Management</span></button>
+  <button class="nav-link" data-page="about">ℹ️ <span>About Project</span></button>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div><h1 id="pageTitle">Dashboard</h1><p>Welcome to SZABIST University Navigator AI</p></div>
+  <div class="user">🎓 Student Portal</div>
+</header>
+
+<section class="page active" id="dashboard">
+  <div class="hero-banner">
+    <h2>Welcome to SZABIST Islamabad</h2>
+    <p>Your smart university companion. Explore campus information, academic resources, student services and get instant answers through AI assistance.</p>
+    <button onclick="showPage('chatbot')">Ask AI Assistant →</button>
+  </div>
+  <h2 class="section-heading">Quick Access</h2>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🤖</div><h3>AI University Chatbot</h3><p>Ask questions about admissions, programs, fees and university information.</p><button onclick="showPage('chatbot')">Open Chatbot</button></div>
+    <div class="card"><div class="card-icon">🗺️</div><h3>Campus Map</h3><p>Explore the university location and find your way around campus.</p><button onclick="showPage('campusmap')">View Map</button></div>
+    <div class="card"><div class="card-icon">📚</div><h3>Academic Tools</h3><p>Use helpful academic calculators and student tools.</p><button onclick="showPage('academics')">Explore Tools</button></div>
+    <div class="card"><div class="card-icon">🎓</div><h3>Student Services</h3><p>Find useful information about available student services.</p><button onclick="showPage('services')">Explore</button></div>
+    <div class="card"><div class="card-icon">📝</div><h3>Application Generator</h3><p>Create a formal application draft for university purposes.</p><button onclick="showPage('application')">Create Application</button></div>
+    <div class="card"><div class="card-icon">📢</div><h3>Notices & Updates</h3><p>Explore university announcements and updates.</p><button onclick="showPage('notices')">View Updates</button></div>
+  </div>
+</section>
+
+<section class="page" id="chatbot">
+  <div class="panel chat-layout">
+    <h2>🤖 SZABIST AI Assistant</h2>
+    <p>Ask anything about SZABIST Islamabad.</p>
+    <div class="suggestions">
+      <button class="suggestion">What programs are offered?</button>
+      <button class="suggestion">Tell me about admissions</button>
+      <button class="suggestion">How can I find fee details?</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot-message">Hello! Welcome to SZABIST University Navigator. How can I help you today?</div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" placeholder="Type your university-related question..." autocomplete="off" required>
+      <button class="primary-btn" id="sendBtn">Send</button>
+    </form>
+    <button id="clearChat" style="margin-top:10px;width:fit-content">Clear Chat</button>
+  </div>
+</section>
+
+<section class="page" id="navigation">
+  <div class="panel"><h2>Campus Navigation</h2><p>Use the AI assistant for guidance about campus facilities, departments and university locations.</p><button class="primary-btn" onclick="showPage('chatbot')">Ask Campus Assistant</button></div>
+</section>
+
+<section class="page" id="campusmap">
+  <div class="panel"><h2>📍 SZABIST Islamabad Campus Map</h2><p>Explore the campus location using the embedded map.</p>
+  <iframe class="map-frame" src="https://maps.google.com/maps?q=SZABIST%20Islamabad&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+  </div>
+</section>
+
+<section class="page" id="academics">
+  <div class="cards">
+    <div class="card"><h3>Attendance Calculator</h3><div class="field"><label>Total Classes</label><input type="number" id="totalClasses" min="1"></div><div class="field"><label>Classes Attended</label><input type="number" id="attendedClasses" min="0"></div><button id="attendanceBtn">Calculate Attendance</button><div class="result" id="attendanceResult"></div></div>
+    <div class="card"><h3>GPA Calculator</h3><div class="field"><label>Grade Points</label><input type="number" id="gradePoints" step="0.01"></div><div class="field"><label>Credit Hours</label><input type="number" id="creditHours" step="0.5"></div><button id="gpaBtn">Calculate GPA</button><div class="result" id="gpaResult"></div></div>
+  </div>
+</section>
+
+<section class="page" id="services">
+  <div class="cards">
+    <div class="card"><h3>Admissions Information</h3><p>Ask about admission process, eligibility and required documents.</p></div>
+    <div class="card"><h3>Academic Support</h3><p>Find guidance about academic matters and university resources.</p></div>
+    <div class="card"><h3>Student Guidance</h3><p>Get help navigating common student-related queries.</p></div>
+  </div>
+</section>
+
+<section class="page" id="application">
+  <div class="panel"><h2>Application Generator</h2>
+    <div class="field"><label>Student Name</label><input id="appName" placeholder="Enter your full name"></div>
+    <div class="field"><label>Application Subject</label><input id="appSubject" placeholder="e.g. Leave Application"></div>
+    <div class="field"><label>Application Details</label><textarea id="appDetails" rows="5" placeholder="Explain your request..."></textarea></div>
+    <button class="primary-btn" id="generateAppBtn">Generate Application</button>
+    <div class="result" id="applicationResult"></div>
+  </div>
+</section>
+
+<section class="page" id="helpdesk">
+  <div class="panel"><h2>Help Desk</h2><p>Need assistance? Ask the AI assistant about university information, admissions, academic programs or student services.</p><button class="primary-btn" onclick="showPage('chatbot')">Get AI Assistance</button></div>
+</section>
+
+<section class="page" id="notices">
+  <div class="panel"><h2>Notices & Updates</h2><p>For verified and latest university announcements, please consult the official SZABIST Islamabad website.</p><button class="primary-btn" onclick="window.open('https://szabist-isb.edu.pk/','_blank')">Visit Official Website</button></div>
+</section>
+
+<section class="page" id="history">
+  <div class="panel"><h2>Query History</h2><div id="historyList">No queries yet.</div></div>
+</section>
+
+<section class="page" id="records">
+  <div class="panel"><h2>Record Management</h2>
+    <div class="field"><label>Record Title</label><input id="recordTitle" placeholder="Enter title"></div>
+    <div class="field"><label>Record Details</label><textarea id="recordDetails" rows="3" placeholder="Enter details"></textarea></div>
+    <button class="primary-btn" id="saveRecordBtn">Save Record</button>
+    <div id="recordList"></div>
+  </div>
+</section>
+
+<section class="page" id="about">
+  <div class="panel"><h2>About SZABIST University Navigator AI</h2><p>SZABIST University Navigator AI is an academic assistance project designed to help students access university-related information through an AI-powered chatbot and a user-friendly web interface.</p><p><b>Technologies:</b> HTML, CSS, JavaScript, Python, FastAPI, Pinecone, Sentence Transformers and Groq AI.</p></div>
+</section>
+
+<div class="footer">SZABIST University Navigator AI · Academic Project</div>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
