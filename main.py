@@ -4,10 +4,10 @@ import re
 import subprocess
 from pathlib import Path
 
-from models.schemas import ChatRequest, ChatResponse
-from services.pinecone_service import search_university_info
-from services.llm_service import generate_answer
-from services.website_service import get_official_website_info
+from schemas import ChatRequest, ChatResponse
+from pinecone_service import search_university_info
+from llm_service import generate_answer
+from website_service import get_official_website_info
 
 
 app = FastAPI(
